@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mando GitHub</title>
+    <style>
+        body { margin: 0; background: #000; color: white; font-family: sans-serif; text-align: center; touch-action: none; }
+        .btn { width: 80px; height: 80px; background: #444; border: 2px solid #fff; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; margin: 10px; }
+        .btn:active { background: #0f0; }
+        #video { width: 100%; height: auto; background: #222; }
+    </style>
+</head>
+<body>
+    <div id="status">Conectando...</div>
+    <img id="video" src="http://172.20.10.4:81/stream">
+    
+    <div style="margin-top: 20px;">
+        <div class="btn" ontouchstart="send('/go')" ontouchend="send('/stop')">▲</div><br>
+        <div class="btn" ontouchstart="send('/left')" ontouchend="send('/stop')">◀</div>
+        <div class="btn" ontouchstart="send('/right')" ontouchend="send('/stop')">▶</div><br>
+        <div class="btn" ontouchstart="send('/back')" ontouchend="send('/stop')">▼</div>
+    </div>
+
+    <script>
+        function send(path) {
+            // El truco definitivo para GitHub Pages:
+            // Intentar cargar el comando como si fuera un script o imagen
+            const s = document.createElement('img');
+            s.src = "http://172.20.10.4" + path + "?t=" + Date.now();
+            document.getElementById('status').innerText = "Enviando: " + path;
+        }
+    </script>
+</body>
+</html>
